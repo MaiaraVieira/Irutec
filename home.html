@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Irutec</title>
+
+  <!-- Fontes e ícones -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <!-- Tipografia focada em Windows/Microsoft-like -->
+   
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <!-- Font Awesome (ícones dos cards e social) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="styles.css"/>
+  <link rel="icon" type="image/png" href="favicon.png">
+
+  <!-- Leaflet (mapa) -->
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+
+</head>
+<body>
+
+  <div id="thanksBanner" class="thanks hidden" role="status" aria-live="polite">
+  Obrigado! Recebemos sua mensagem e em breve retornaremos.
+</div>
+  
+
+  <!-- HERO -->
+  <header class="hero" role="banner" aria-label="Capa do site">
+    <img class="logo" src="logo (2).png" alt="IRUTEC" width="160" height="48" />
+
+    <div class="hero-inner">
+      <h1 class="headline">
+        <br class="br-md">
+      </h1>
+
+      <!-- GRID DE CARDS -->
+      <section class="cards" aria-label="Acesso rápido">
+        <article class="card" data-modal="a-irutec" tabindex="0" aria-label="A Irutec">
+          <i class="fa-solid fa-people-group icon"></i>
+          <span class="material-symbols-outlined">A Irutec</span>          <!-- A Irutec -->
+        </article>
+
+        <article class="card" data-modal="ps" tabindex="0" aria-label="Produtos e Serviços">
+          <i class="fa-solid fa-clipboard-list icon"></i>
+          <span class="material-symbols-outlined"> Produtos & Serviços </span>     <!-- Produtos e Serviços -->
+        </article>
+
+        <article class="card" data-modal="loja" tabindex="0" aria-label="Loja Online">
+          <i class="fa-solid fa-cart-shopping icon"></i>
+          <span class="material-symbols-outlined">Loja Online</span>   <!-- Loja Online -->
+        </article>
+
+        <article class="card" data-modal="politicas" tabindex="0" aria-label="Rotas e Portos">
+          <i class="fa-solid fa-route icon" aria-hidden="true"></i>
+          <span class="material-symbols-outlined">Rotas e Portos</span>         <!-- Políticas -->
+        </article>
+
+        <article class="card" data-modal="publicacoes" tabindex="0" aria-label="Publicações">
+          <i class="fa-solid fa-newspaper icon"></i>
+          <span class="material-symbols-outlined">Publicações</span>     <!-- Publicações -->
+        </article>
+
+        <article class="card" data-modal="meio-ambiente" tabindex="0" aria-label="Meio Ambiente e Social">
+          <i class="fa-solid fa-leaf icon"></i>
+          <span class="material-symbols-outlined">Meio Ambiente & Social</span>             <!-- Meio Ambiente -->
+        </article>
+
+        <article class="card" data-modal="contato" tabindex="0" aria-label="Contato">
+          <i class="fa-solid fa-envelope icon"></i>
+          <span class="material-symbols-outlined">Contato</span>            <!-- Contato -->
+        </article>
+      </section>
+
+      <!-- SOCIAL -->
+      <nav class="social" aria-label="Redes sociais">
+       <div class="social-icons">
+  <a href="#"><i class="fab fa-linkedin-in"></i></a>
+  <a href="#"><i class="fab fa-facebook-f"></i></a>
+  <a href="#"><i class="fab fa-instagram"></i></a>
+  <a href="#"><i class="fab fa-youtube"></i></a>
+</div>
+ 
+      </nav>
+
+      <!-- COPYRIGHT -->
+      <small class="copyright">
+        IRUTEC | Soluções em Parafinas, Óleos e Emulsões • © 2005–2025 IRUTEC. Todos os direitos reservados.
+      </small>
+    </div>
+
+    <!-- WhatsApp flutuante -->
+    <a class="wpp" href="https://wa.me/5500000000000?text=Olá%20Irutec!" target="_blank" rel="noopener" aria-label="Fale conosco no WhatsApp">
+      <i class="fa-brands fa-whatsapp"></i>
+    </a>
+  </header>
+
+  <!-- ========== MODAIS ========== -->
+  <!-- Base: cada modal tem backdrop, janela e botões data-close -->
+  <section class="modal" id="modal-a-irutec" aria-hidden="true" role="dialog" aria-labelledby="h-a-irutec">
+    <div class="backdrop" data-close></div>
+    <div class="window" tabindex="-1">
+      <h2 id="h-a-irutec">A Irutec</h2>
+      <p>
+  A <strong>Irutec</strong> é uma empresa que nasceu com o compromisso de oferecer soluções inovadoras e sustentáveis 
+  no segmento de parafinas, óleos, emulsões e ceras. Nossa história é marcada pela busca constante por qualidade, 
+  segurança e inovação, sempre alinhada às necessidades de clientes nacionais e internacionais.  
+</p>
+<p>
+  Nossa <strong>missão</strong> é desenvolver e fornecer produtos químicos que agreguem valor real às indústrias, 
+  contribuindo para o crescimento sustentável e para a melhoria dos processos produtivos em diferentes setores. 
+  Temos como <strong>visão</strong> ser referência de confiança e excelência no mercado, reconhecida pela 
+  responsabilidade socioambiental, pela inovação tecnológica e pela proximidade com nossos parceiros.  
+</p>
+<p>
+  Nossos <strong>valores</strong> estão fundamentados em ética, transparência, inovação, respeito às pessoas 
+  e compromisso com a sustentabilidade. Trabalhamos com foco em superar desafios, construir relacionamentos sólidos 
+  e promover o desenvolvimento contínuo, sempre com o olhar voltado para o futuro e para as novas demandas do mercado.  
+</p>
+<p>
+  Mais do que produtos, a <strong>Irutec</strong> entrega confiança, parcerias duradouras e soluções que acompanham 
+  as transformações da indústria. <em>Estamos prontos para crescer junto com nossos clientes e contribuir para um mundo 
+  mais eficiente e sustentável.</em>
+</p>
+
+      <div class="actions">
+        <button type="button" class="btn primary outline close-contact" data-close> Fechar</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Produtos e Serviços com ABAS -->
+  <section class="modal" id="modal-ps" aria-hidden="true" role="dialog" aria-labelledby="h-ps">
+    <div class="backdrop" data-close></div>
+    <div class="window" tabindex="-1">
+      <h2 id="h-ps">Produtos e Serviços</h2>
+
+      <div class="tabs" role="tablist" aria-label="Conteúdo de Produtos e Serviços">
+        <button class="tab active" role="tab" aria-selected="true" data-tab="produtos">Produtos</button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="servicos">Serviços</button>
+      </div>
+
+      <div class="panel" id="panel-produtos">
+        <div class="grid-mini">
+          <div class="mini">
+            <h3>Parafinas</h3>
+            <button class="more">Saber mais</button>
+            <div class="details">Parafinas sólidas e líquidas para diversos segmentos.</div>
+          </div>
+          <div class="mini">
+            <h3>Óleos</h3>
+            <button class="more">Saber mais</button>
+            <div class="details">Óleos especiais e bases para formulações.</div>
+          </div>
+          <div class="mini">
+            <h3>Emulsões</h3>
+            <button class="more">Saber mais</button>
+            <div class="details">Emulsões estáveis para aplicações industriais.</div>
+          </div>
+          <div class="mini">
+            <h3>Ceras</h3>
+            <button class="more">Saber mais</button>
+            <div class="details">Ceras técnicas e aditivos de performance.</div>
+          </div>
+        </div>
+      </div>
+
+    <div class="panel" id="panel-servicos" hidden>
+  <div class="grid-mini">
+    <div class="mini">
+      <h3>Pesquisa e Desenvolvimento</h3>
+      <button class="more">Saber mais</button>
+      <div class="details"> 
+        <p>
+  O setor de <strong>Pesquisa e Desenvolvimento (P&amp;D)</strong> da <strong>Irutec</strong> é um dos pilares
+  estratégicos da empresa, sendo responsável por transformar conhecimento científico e experiência técnica
+  em soluções práticas para os mais diversos segmentos industriais. Trabalhamos de forma integrada, 
+  combinando inovação tecnológica, expertise de mercado e compromisso com a sustentabilidade.
+</p>
+<p>
+  Nosso objetivo é <strong>antecipar tendências</strong> e criar produtos que não apenas atendam às necessidades atuais, 
+  mas que também preparem nossos clientes para os desafios futuros. Acreditamos que a inovação deve ser contínua e, por isso, 
+  investimos em laboratórios modernos, profissionais altamente capacitados e parcerias estratégicas com centros de pesquisa 
+  e universidades.
+</p>
+<p>
+  Entre as frentes de atuação, destacamos o <strong>desenvolvimento de formulações personalizadas</strong>, 
+  a otimização de processos produtivos, a busca por matérias-primas de menor impacto ambiental e a constante 
+  preocupação em garantir qualidade, segurança e conformidade com normas nacionais e internacionais.
+</p>
+<p>
+  Mais do que criar novos produtos, nosso P&amp;D busca gerar <em>valor sustentável</em>, 
+  promovendo eficiência, inovação e diferenciação competitiva para os nossos clientes. 
+  Dessa forma, a <strong>Irutec</strong> reafirma seu papel como parceira estratégica de longo prazo, 
+  construindo soluções que acompanham a evolução da indústria e do mundo.
+</p>
+
+      </div>
+    </div>
+    <div class="mini">
+      <h3>Warehouse <p> </h3>
+      <button class="more">Saber mais</button> 
+      <div class="details">
+        <p>
+  O <strong>Warehouse</strong> da <strong>Irutec</strong> é muito mais do que um espaço de armazenamento: 
+  representa um <em>centro logístico inteligente</em>, projetado para oferecer organização, segurança e 
+  eficiência em cada etapa da cadeia de suprimentos. Nossa estrutura foi desenvolvida para garantir 
+  que todos os produtos químicos sejam manuseados com responsabilidade, respeitando normas técnicas 
+  e ambientais rigorosas.
+</p>
+<p>
+  Contamos com <strong>instalações modernas</strong>, processos monitorados e sistemas de rastreabilidade 
+  que asseguram controle total desde a entrada da matéria-prima até a expedição do produto final. 
+  Isso significa maior confiabilidade, agilidade nas operações e a certeza de que cada item 
+  entregue ao cliente mantém a mesma qualidade desde a sua origem.
+</p>
+<p>
+  Nossa equipe é treinada para lidar com produtos de diferentes naturezas, sempre priorizando a 
+  <strong>segurança, a conformidade regulatória e a sustentabilidade</strong>. O Warehouse também 
+  é integrado ao setor de logística, o que possibilita respostas rápidas às demandas de mercado 
+  e maior flexibilidade no atendimento.
+</p>
+<p>
+  Mais do que guardar produtos, o <strong>Warehouse Irutec</strong> garante a tranquilidade dos clientes, 
+  oferecendo <em>eficiência operacional, redução de riscos e transparência em cada processo</em>. 
+  Essa estrutura nos permite manter relacionamentos sólidos, baseados na confiança e no compromisso 
+  com resultados consistentes.
+</p>
+
+      </div>
+      <div class="details">
+        Gestão de produtos químicos com responsabilidade e precisão.
+      </div>
+    </div>
+    </div>
+</div>
+
+      <div class="actions">
+        <button class="btn" data-close>Fechar</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="modal" id="modal-loja" aria-hidden="true" role="dialog" aria-labelledby="h-loja">
+    <div class="backdrop" data-close></div>
+    <div class="window" tabindex="-1">
+      <h2 id="h-loja">Loja Online</h2>
+      <p>Em breve. </p>
+      <div class="actions"><button class="btn" data-close>Fechar</button></div>
+    </div>
+  </section>
+
+  <section class="modal" id="modal-politicas" aria-hidden="true" role="dialog" aria-labelledby="h-politicas">
+  <div class="backdrop" data-close></div>
+  <div class="window" tabindex="-1">
+    <h2 id="h-politicas">Rotas &amp; Portos</h2>
+    <p>
+      A Irutec opera com uma rede logística eficiente, conectando nossos centros de distribuição
+      e portos estratégicos para garantir entregas rápidas e seguras. Nossos principais pontos de
+      operação incluem:
+    </p>
+
+    <div class="modal-body">
+      <div id="map-rotas" class="mapbox" aria-label="Mapa de logística da Irutec"></div>
+
+      <div class="map-legend">
+        <span class="badge base">🏭 Base</span>
+        <span class="badge porto">⚓ Porto</span>
+        <span class="badge cd">📦 CD</span>
+        <small class="muted">Use o mouse para arrastar/zoom. Clique nos ícones para detalhes.</small>
+      </div>
+    </div>
+
+    <!-- Botão reposicionado -->
+    <div class="actions top-right">
+      <button type="button" class="btn" data-close>Fechar</button>
+    </div>
+  </div>
+</section>
+
+
+  <section class="modal" id="modal-publicacoes" aria-hidden="true" role="dialog" aria-labelledby="h-publicacoes">
+    <div class="backdrop" data-close></div>
+    <div class="window" tabindex="-1">
+      <h2 id="h-publicacoes">Publicações</h2>
+     <section id="publicacoes" class="pubs" aria-labelledby="tit-pubs">
+
+  <p>
+    Aqui você encontra nossos <strong>catálogos</strong>, <strong>fichas técnicas (FT)</strong>,
+    <strong>FISPQ/SDS</strong>, <strong>artigos</strong> e <strong>comunicados</strong> —
+    materiais atualizados conforme revisões de produtos e processos.
+  </p>
+
+  <ul>
+    <li><a href="catalogos.html">Catálogos</a> — visão geral de linhas e aplicações.</li>
+    <li><a href="fichas-tecnicas.html">Fichas Técnicas (FT)</a> — propriedades, usos e especificações.</li>
+    <li><a href="fispq.html">FISPQ / SDS</a> — informações de segurança, manuseio e armazenamento.</li>
+    <li><a href="artigos.html">Artigos &amp; Comunicados</a> — conteúdos técnicos e avisos importantes.</li>
+  </ul>
+
+  <p class="cta">
+    <a href="publicacoes.html" class="btn primary outline">Ver todos os materiais</a>
+    <!-- ou -->
+    <!-- <a href="contato.html" class="btn primary outline">Solicitar documento</a> -->
+  </p>
+
+  <small class="muted">Não encontrou o arquivo desejado? Fale conosco e enviaremos por e-mail.</small>
+</section>
+
+      <div class="actions"><button class="btn" data-close>Fechar</button></div>
+    </div>
+  </section>
+
+
+
+  <section class="modal" id="modal-meio-ambiente" aria-hidden="true" role="dialog" aria-labelledby="h-meio-ambiente">
+  <div class="backdrop" data-close></div>
+  <div class="window" tabindex="-1" style="overflow:hidden; max-height:100vh;">
+    <h2 id="h-meio-ambiente">Meio Ambiente e Social</h2>
+
+    <p>
+      Na <strong>Irutec</strong>, a responsabilidade socioambiental está presente em todo o ciclo: seleção de matérias-primas,
+      produção e logística. Trabalhamos com parafinas, óleos, emulsões e ceras com foco em qualidade, segurança e melhoria
+      contínua, sempre com transparência junto a clientes, fornecedores e comunidade.
+    </p>
+
+    <h3>Programas e práticas ambientais</h3>
+    <ul>
+      <li>Gestão de resíduos (PGRS) e incentivo à logística reversa de embalagens.</li>
+      <li>Uso racional de água e energia, com monitoramento e metas de eficiência.</li>
+      <li>Controle operacional para minimizar emissões, odores e efluentes, com ações preventivas.</li>
+    </ul>
+
+    <h3>Iniciativas sociais</h3>
+    <ul>
+      <li>Treinamentos contínuos, saúde e segurança do trabalho e cultura de cuidado com pessoas.</li>
+      <li>Parcerias com a comunidade local e apoio a ações educativas e assistenciais.</li>
+      <li>Valorização de fornecedores regionais e compras responsáveis.</li>
+    </ul>
+
+    <h3>Certificações e conformidades</h3>
+    <p>
+      Operamos em conformidade com a legislação aplicável e as melhores práticas do setor químico,
+      mantendo e/ou buscando certificações reconhecidas (ex.: ISO 9001, ISO 14001, ISO 45001),
+      conforme a evolução do nosso sistema de gestão.
+      
+    </p>
+    
+
+    <p class="cta">
+      <a href="contato.html" class="btn primary outline">Fale conosco</a>
+    </p>
+
+    <!-- Botão dentro da janela -->
+    <div class="actions top-right">
+      <button class="btn" type="button" data-close>Fechar</button>
+    </div>
+  </div>
+</section>
+
+
+      <div class="actions"><button class="btn" data-close>Fechar</button></div>
+    </div>
+
+  <section class="modal" id="modal-contato" aria-hidden="true" role="dialog" aria-labelledby="h-contato">
+    <div class="backdrop" data-close></div>
+    <div class="window" tabindex="-1">
+      <h2 id="h-contato">Contato</h2>
+      <p>
+        
+        <header class="contact-head">
+  <h2>Fale com a IRUTEC</h2>
+  <!-- mantém seu botão de fechar -->
+  <button type="button" class="btn ghost" aria-label="Fechar" data-close>Fechar</button>
+</header>
+
+<form id="contactForm" class="form" method="POST" action="/api/contact" novalidate>
+  <!-- honeypot anti-spam (fica invisível) -->
+  <input type="text" name="company" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+  <label class="field">
+    <span>Nome completo*</span>
+    <input type="text" name="fullName" required minlength="3" maxlength="120" placeholder="Seu nome">
+    <small class="error"></small>
+  </label>
+
+  <label class="field">
+    <span>E-mail*</span>
+    <input type="email" name="email" required placeholder="voce@email.com">
+    <small class="error"></small>
+  </label>
+
+  <label class="field">
+    <span>Telefone</span>
+    <input type="tel" name="phone" inputmode="tel"
+           placeholder="(00) 00000-0000"
+           pattern="^\\(?\\d{2}\\)?\\s?\\d{4,5}-?\\d{4}$"
+           title="Use o formato (00) 00000-0000">
+    <small class="error"></small>
+  </label>
+
+  <label class="field">
+    <span>Mensagem ou dúvida*</span>
+    <textarea name="message" rows="6" required placeholder="Como podemos ajudar?"></textarea>
+    <small class="error"></small>
+  </label>
+
+  <button class="btn primary" type="submit" id="sendBtn">Enviar</button>
+
+  <p class="form-tip">* Campos obrigatórios</p>
+  <p id="formFeedback" class="feedback" role="alert" aria-live="polite"></p>
+</form>
+      </p>        
+      <div class="actions"><button class="btn" data-close>Fechar</button></div>
+    </div>
+  </section>
+  <!-- ========== /MODAIS ========== -->
+
+  <!-- JS -->
+  <script src="script.js"></script>
+</body>
+</html>

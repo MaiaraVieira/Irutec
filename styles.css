@@ -1,0 +1,691 @@
+:root{
+  --green:#16934a;
+  --green-hover:#117a3d;
+
+  /* Paleta corporativa */
+  --green:#04bc24;          /* fundo do card */
+  --green-hover:#04bc24;    /* hover */
+  --green-press:#04bc24;
+  --border:rgba(255,255,255,.18);
+  --surface:rgba(255,255,255,.08);
+
+  --text:#ebedee;
+  --muted:rgba(255,255,255,.80);
+
+  --radius-lg:14px;
+  --radius-md:12px;
+
+  --shadow-card:0 10px 24px rgba(0,0,0,.16);
+  --shadow-card-hover:0 14px 32px rgba(0,0,0,.20);
+}
+
+/* Base */
+*{ box-sizing:border-box; }
+html,body{ height:100%; }
+body{
+  margin:0;
+  font-family:"Segoe UI", Inter, system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size:medium;
+  color:var(--text);
+  background:#090909c9;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+
+/* HERO */
+.hero{
+  position:relative;
+  min-height:100svh;
+  display:grid;
+  place-items:center;
+  padding:clamp(16px, 2vw, 32px);
+  isolation:isolate;
+  overflow:hidden;
+}
+.hero::before{
+  content:"";
+  position:absolute; inset:0;
+  background:url("hero.jpg") center/cover no-repeat fixed;
+  transform:scale(1.02);
+  z-index:-2;
+}
+.hero::after{
+  content:"";
+  position:absolute; inset:0;
+  background:
+    linear-gradient(180deg, rgba(0,0,0,.15) 0%, rgba(0,0,0,.55) 60%, rgba(0,0,0,.75) 100%),
+    var(--hero-overlay);
+  z-index:-1;
+}
+
+/* Logo */
+.brand{
+  position:absolute;
+  top:calc(env(safe-area-inset-top, 0px) + 16px);
+  right:calc(env(safe-area-inset-right, 0px) + 24px);
+  z-index:10;
+  display:inline-block;
+  line-height:0;
+  -webkit-tap-highlight-color:transparent;
+}
+.logo{
+  display:block;
+  width:clamp(110px, 16vw, 220px);
+  left: auto;
+  height:auto;
+  filter:drop-shadow(0 6px 16px rgba(0,0,0,.35));
+}
+@media (max-width:420px){ .logo{ width:clamp(96px, 30vw, 150px); } }
+.brand:focus-visible{
+  outline:2px solid rgba(255,255,255,.85);
+  outline-offset:4px;
+}
+
+/* Conteúdo central */
+.hero-inner{
+  width:min(1240px, 92vw);
+  display:grid;
+  justify-items:center;
+  gap:18px;
+  text-align:center;
+}
+.headline{ font-weight:700; letter-spacing:0; margin-bottom:12px; }
+.br-md{ display:none; }
+@media (min-width:820px){ .br-md{ display:inline; } }
+
+/* GRID cards */
+.cards{
+  display:grid;
+  grid-template-columns:repeat(2, minmax(150px, 1fr));
+  gap:clamp(12px, 1.8vw, 16px);
+  margin-top:4px;
+}
+.card{ border-radius:14px; box-shadow:var(--shadow-card); }
+.card:hover{ box-shadow:var(--shadow-card-hover); }
+@media (min-width:640px){ .cards{ grid-template-columns:repeat(3, minmax(160px, 1fr)); } }
+@media (min-width:980px){ .cards{ grid-template-columns:repeat(7, 1fr); } }
+
+/* Card */
+.card{
+  background:var(--green);
+  color:#fff;
+  border-radius:var(--radius-lg);
+  padding:16px 12px;
+  display:grid;
+  place-items:center;
+  gap:8px;
+  cursor:pointer;
+  user-select:none;
+  transition:transform .12s ease, box-shadow .12s ease, background-color .12s ease, border-color .12s ease;
+  border:1px solid rgba(0,0,0,.12);
+  min-height:112px;
+  outline:none;
+}
+.card .icon{
+  font-size:26px;
+  line-height:1;
+  filter:drop-shadow(0 2px 6px rgba(0,0,0,.18));
+}
+.card .label{
+  font-weight:600;
+  font-size:14px;
+  text-align:center;
+  letter-spacing:.1px;
+}
+.card:hover{ transform:translateY(-1px); background:var(--green-hover); }
+.card:active{ transform:translateY(0) scale(.985); background:var(--green-press); }
+.card:focus-visible{ outline:2px solid rgba(255,255,255,.65); outline-offset:2px; }
+
+/* Social */
+.social{ display:flex; gap:10px; margin-top:6px; }
+.social a{
+  width:34px; height:34px;
+  border:1px solid rgba(255,255,255,.16);
+  border-radius:50%;
+  text-decoration:none;
+  display:grid; place-items:center;
+  transition:transform .12s ease, background-color .12s ease;
+}
+.social a,
+.social a:link,
+.social a:visited,
+.social a:hover,
+.social a:active,
+.social a:focus{
+  color:#fff;
+  text-decoration:none;
+}
+.social a svg{ stroke:currentColor; fill:currentColor; }
+.social a:hover{ background:rgba(255,255,255,.18); transform:translateY(-1px); }
+
+/* Copyright */
+.copyright{ font-size:12.5px; margin-top:6px; }
+
+/* WhatsApp flutuante */
+.wpp{
+  position:absolute; right:18px; bottom:18px;
+  width:54px; height:54px; border-radius:50%;
+  display:grid; place-items:center;
+  background:#04bc24; color:#fff; font-size:24px;
+  box-shadow:0 12px 26px rgba(0,0,0,.34);
+  text-decoration:none;
+  transition:transform .12s ease, box-shadow .12s ease;
+  border:1px solid rgba(0,0,0,.15);
+}
+.wpp:hover{ transform:translateY(-1px); box-shadow:0 16px 32px rgba(0,0,0,.38); }
+.wpp:active{ transform:translateY(0) scale(.985); }
+
+/* ===== MODAIS ===== */
+.modal{ position:fixed; inset:0; display:none; }
+.modal.open{ display:block; }
+.backdrop{
+  position:absolute; inset:0;
+  background:rgba(0,0,0,.55);
+  backdrop-filter:blur(1.5px);
+}
+.window{
+  position:absolute;
+  top:50%; left:50%;
+  transform:translate(-50%, -50%);
+  width:min(92vw, 760px);
+  max-height:min(88svh, 660px);
+  background:var(--surface);
+  color:#fff;
+  border:1px solid var(--border);
+  border-radius:var(--radius-lg);
+  padding:clamp(16px, 2vw, 22px);
+  box-shadow:0 20px 60px rgba(0,0,0,.34), inset 0 1px 0 rgba(255,255,255,.18);
+  backdrop-filter:blur(16px) saturate(140%);
+  -webkit-backdrop-filter:blur(16px) saturate(140%);
+  overflow:auto;
+}
+.window h2{ margin:0 0 8px 0; font-weight:700; }
+
+/* Ações topo (botões de fechar padrão do modal) */
+.actions{ display:flex; justify-content:flex-end; gap:10px; margin-top:14px; }
+.btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:10px;
+  height:42px; padding:0 18px; border:0; border-radius:999px; cursor:pointer; font-weight:700;
+  transition:filter .12s ease, transform .12s ease;
+}
+.btn.primary{ background:var(--green); color:#00260a; }
+.btn.primary:active{ transform:translateY(1px); }
+.btn.ghost{ background:rgba(4,188,36,.18); color:rgba(4,188,36,.35); #fff;}
+.btn:hover{ filter:brightness(1.05); }
+.btn:active{ transform:translateY(1px); }
+
+/* posiciona o container de ações no topo-direita do modal */
+.window{ position:relative; }
+.window .actions{
+  position:absolute; top:10px; right:12px;
+  margin:0;
+}
+.window .actions .btn{
+  padding:6px 12px; font-size:14px; border-radius:8px;
+}
+
+/* ===== ABAS / MINI-CARDS ===== */
+.tabs{
+  display:inline-flex; gap:8px; margin:8px 0 12px 0;
+  background:rgba(255,255,255,.08);
+  padding:6px; border-radius:var(--radius-md);
+  border:1px solid rgba(255,255,255,.12);
+}
+.tab{
+  padding:8px 12px; border:0; border-radius:10px;
+  color:#fff; background:transparent; cursor:pointer; font-weight:600;
+}
+.tab.active{ background:rgba(255,255,255,.16); }
+
+.panel{ margin-top:4px; }
+.grid-mini{
+  display:grid; gap:12px;
+  grid-template-columns:repeat(2, minmax(0,1fr));
+}
+@media (min-width:680px){ .grid-mini{ grid-template-columns:repeat(4, 1fr); } }
+.mini{
+  background:rgba(255,255,255,.06);
+  border:1px solid rgba(255,255,255,.14);
+  border-radius:10px;
+  padding:12px;
+}
+.mini h3{ margin:0 0 6px 0; font-weight:600; }
+.mini .more{
+  background:rgba(255,255,255,.14);
+  color:#fff; border:0; border-radius:8px;
+  padding:6px 10px; cursor:pointer; font-weight:600;
+}
+.mini .details{ display:none; margin-top:8px; color:#e9fff1; }
+
+/* Responsivo fino */
+@media (max-width:380px){
+  .card{ min-height:102px; padding:14px 10px; }
+  .card .label{ font-size:13.5px; }
+}
+
+/* ===== Contato (form) ===== */
+.contact-head{
+  display:flex; align-items:center; justify-content:space-between; gap:12px; //
+  font-family: "Segoe UI", sans-serif;;
+  margin-bottom:10px;
+}
+.contact-head h2{ margin:0; font-weight:800; letter-spacing:.2px; }
+.form{ display:grid; gap:14px; }
+.field{ display:flex; flex-direction:column; gap:6px; }
+.field span{ font-weight:600; }
+.field input, .field textarea{
+  width:100%; padding:12px 14px; border-radius:12px;
+  border:1px solid var(--border); background:rgba(255,255,255,.06);
+  color:#fff; outline:none;
+}
+.field input:focus, .field textarea:focus{
+  border-color:rgba(4,188,36,.6);
+  box-shadow:0 0 0 3px rgba(4,188,36,.25);
+}
+.field .error{ color:#ffb1b1; min-height:1em; }
+.form-tip{ color:#cfd6de; margin:4px 0 0; }
+.feedback{ margin:4px 0 0; color:#ffd2a6; }
+
+/* anti-spam escondido */
+.hp{ position:absolute !important; left:-9999px !important; opacity:0 !important; }
+
+/* ===== Banner de agradecimento (home) ===== */
+.thanks{
+  position:fixed; left:50%; transform:translateX(-50%); top:14px; z-index:9999;
+  padding:10px 14px; text-align:center; border-radius:12px;
+  background:rgba(4,188,36,.15); border:1px solid rgba(4,188,36,.35);
+  backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px);
+  color:#e6ffe9; box-shadow:0 8px 30px rgba(0,0,0,.25);
+}
+.thanks.hidden{ display:none; }
+
+/* ===== MANter apenas o botão VERDE no modal de Contato =====
+   - escopo flexível: se o modal tiver id #modal-contato ou data-modal="contato" */
+#modal-contato .actions,
+.modal[data-modal="contato"] .actions{ display:none !important; }
+
+/* se algum plugin injetar outro "Fechar" no topo, esconda-o
+   (mantém o .btn.primary do header/Contact Head) */
+#modal-contato button[aria-label="Fechar"]:not(.btn.primary),
+.modal[data-modal="contato"] button[aria-label="Fechar"]:not(.btn.primary),
+#modal-contato .modal-close:not(.btn.primary),
+.modal[data-modal="contato"] .modal-close:not(.btn.primary),
+#modal-contato .close:not(.btn.primary),
+.modal[data-modal="contato"] .close:not(.btn.primary){ display:none !important; }
+/* ===== FIX: botão Fechar do formulário voltou ===== */
+
+/* Garante que o botão verde do cabeçalho fique visível */
+#modal-contato .contact-head .close-contact{
+  display:inline-flex !important;
+}
+
+/* Se o seu botão verde estiver dentro de .actions, mantenha .actions visível */
+#modal-contato .actions{
+  display:flex !important;
+}
+
+/* Esconde fechamentos padrão (X/duplicados) — mas NÃO o nosso .close-contact */
+#modal-contato .window > .actions .modal-close:not(.close-contact),
+#modal-contato .window > .actions .close:not(.close-contact),
+#modal-contato .window > .actions button[aria-label="Fechar"]:not(.close-contact){
+  display:none !important;
+}
+
+/* (opcional) posiciona o botão do cabeçalho no topo-direita do modal */
+#modal-contato .window{ position:relative; }
+#modal-contato .contact-head{ position:relative; padding-right:108px; }
+#modal-contato .contact-head .close-contact{
+  position:absolute; top:8px; right:12px;
+  height:36px; padding:0 14px; border-radius:999px;
+}
+/* trava o body quando um modal estiver aberto */
+body.no-scroll {
+  overflow: hidden;          /* desktop */
+}
+
+/* iOS fix: evita “pulo” ao travar */
+@supports (-webkit-touch-callout: none) {
+  body.no-scroll {
+    position: fixed;
+    width: 100%;
+  }
+}
+/* Qualquer modal: some com a barra interna */
+.modal .window{
+  overflow: auto;            /* continua rolando, só esconde a barra */
+  scrollbar-width: none;     /* Firefox */
+  -ms-overflow-style: none;  /* IE/Edge legado */
+}
+.modal .window::-webkit-scrollbar{  /* Chrome/Safari/Edge */
+  width: 0;
+  height: 0;
+}
+/* ===== Botão verde com fundo transparente (outline) ===== */
+.btn.primary.outline{
+  background: transparent;
+  color: var(--green);
+  border: 1px solid rgba(4,188,36,.55);
+  box-shadow: 0 6px 18px rgba(0,0,0,.22), inset 0 1px 0 rgba(255,255,255,.08);
+  backdrop-filter: saturate(140%) blur(2px);
+}
+.btn.primary.outline:hover{
+  /* leve vel de verde no hover, ainda transparente */
+  background: rgba(4,188,36,.12);
+  filter: none; /* neutraliza seu .btn:hover se quiser */
+}
+.btn.primary.outline:active{
+  /* ao clicar, vira “filled” como o primary normal */
+  background: var(--green);
+  color: #00260a;
+  transform: translateY(1px);
+}
+
+/* (ajuste) sua regra antiga estava com sintaxe inválida */
+.btn.ghost{
+  background: transparent;
+  color: rgba(4,188,36,.85);
+  border: 1px solid rgba(4,188,36,.35);
+}
+/* ===== Botão "Fechar" VERDE (outline) em TODOS os modais ===== */
+
+/* garante que o container de ações exista/esteja visível */
+.modal .window{ position: relative; }
+.modal .window > .actions{
+  display: flex !important;
+  position: absolute;
+  top: 10px; right: 12px;
+  gap: 8px;
+  margin: 0;
+}
+
+/* estiliza qualquer botão padrão de fechar do modal */
+.modal .window > .actions button,
+.modal .window > .actions .modal-close,
+.modal .window > .actions .close,
+.modal .window > .actions button[aria-label="Fechar"]{
+  background: transparent;                 /* transparente por padrão */
+  color: var(--green);
+  border: 1px solid rgba(4,188,36,.55);
+  border-radius: 999px;
+  padding: 6px 12px;
+  height: 36px;
+  font-weight: 700;
+  line-height: 1;
+  box-shadow: 0 6px 18px rgba(254, 245, 245, 0.984), inset 0 1px 0 rgba(82, 6, 6, 0.08);
+  backdrop-filter: saturate(140%) blur(2px);
+}
+
+/* hover/active do outline */
+.modal .window > .actions button:hover,
+.modal .window > .actions .modal-close:hover,
+.modal .window > .actions .close:hover{
+  background: rgba(4,188,36,.12);
+}
+.modal .window > .actions button:active,
+.modal .window > .actions .modal-close:active,
+.modal .window > .actions .close:active{
+  background: var(--green);
+  color: #00260a;
+  transform: translateY(1px);
+}
+
+/* se você tinha regras escondendo ações/fechar, neutraliza aqui */
+.modal .window > .actions .modal-close[hidden],
+.modal .window > .actions .close[hidden]{
+  display: inline-flex !important;
+}
+/* === BG dentro do painel do modal (window) === */
+.modal .window{
+  background:
+    linear-gradient(180deg, rgba(0,0,0,.35), rgba(0,0,0,.65)),
+    url("NULL") center / cover no-repeat;      /* troque o arquivo */
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+}
+/* === Background global no body com imagem === */
+:root{
+  --site-bg: url("bg.jpg");  /* troque pelo seu arquivo */
+  --site-tint: linear-gradient(180deg, rgba(0,0,0,.35), rgba(0,0,0,.65));
+}
+
+html, body { height: 100%; }
+
+body{
+  /* cor de fundo de segurança (carregamento) */
+  /* imagem + “tinta” escura por cima */
+  background-image: var(--site-tint), var(--site-bg);
+  background-position: center center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-attachment: fixed; /* efeito parallax leve */
+}
+
+/* iOS/Safari mobile: evita “tremida” do fixed */
+@supports (-webkit-touch-callout: none) {
+  body{ background-attachment: scroll; }
+}
+/* deixa a hero sem imagem própria; mantém só o degradê dela */
+.hero::before{ background: none !important; }
+.hero::after{
+  background: linear-gradient(180deg, rgba(0,0,0,.15) 0%, rgba(0,0,0,.55) 60%, rgba(0,0,0,.75) 100%);
+}
+html, body {
+  margin: 0;
+  padding: 0;
+  overflow: hidden; /* Remove a rolagem */
+  height: 100vh; /* Garante altura exata da tela */
+}
+.card {
+  overflow: hidden !important; /* impede rolagem interna */
+}
+body {
+  font-family: "Segoe UI", sans-serif;
+}
+
+h1, h2, h3, strong {
+  font-weight: bold;
+}
+body {
+  background-image: url('background.png'); /* ou .jpg/.webp */
+  background-size: cover;        /* cobre toda a tela */
+  background-position: center;   /* centraliza a imagem */
+  background-repeat: no-repeat;  /* impede que repita */
+  background-attachment: fixed;  /* efeito parallax suave */
+  color: #fff; /* se necessário para contraste */
+}
+/* --- Mapa: container --- */
+.mapbox{
+  width: 100%;
+  height: min(60vh, 560px);
+  border-radius: var(--radius-lg, 14px);
+  overflow: hidden;
+  border: 1px solid var(--border, rgba(255,255,255,.18));
+  box-shadow: var(--shadow-card, 0 10px 24px rgba(0,0,0,.16));
+}
+
+/* Fundo do canvas do Leaflet alinhado à sua paleta */
+.leaflet-container{
+  background: var(--surface, rgba(255,255,255,.06));
+}
+
+/* Legenda */
+.map-legend{
+  display: flex; flex-wrap: wrap; gap: 12px;
+  align-items: center; margin-top: 10px;
+  color: var(--muted, rgba(255,255,255,.80));
+  font-size: .9rem;
+}
+.badge{
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 6px 10px; border: 1px solid var(--border, rgba(255,255,255,.18));
+  border-radius: 999px; background: rgba(255,255,255,.06);
+  backdrop-filter: blur(8px) saturate(120%);
+}
+.badge.base{ /* opcionalmente diferencie por cor da borda */
+  border-color: rgba(46, 204, 113, .35);
+}
+.badge.porto{
+  border-color: rgba(52, 152, 219, .35);
+}
+.badge.cd{
+  border-color: rgba(241, 196, 15, .35);
+}
+
+/* Ícones (divIcon) sem interferir no seu tema */
+.marker span{
+  display: grid; place-items: center;
+  width: 28px; height: 28px; border-radius: 50%;
+  background: rgba(0,0,0,.30);
+  border: 1px solid rgba(255,255,255,.35);
+  backdrop-filter: blur(6px) saturate(140%);
+  font-size: 16px;
+}
+
+/* Ajuste básico do header do modal (caso seu tema não tenha) */
+.modal-header{
+  display:flex; align-items:center; justify-content:space-between;
+  gap:12px; margin-bottom:10px;
+}
+.modal-header .close{
+  background: transparent; color: inherit; border: 0; font-size: 22px; cursor: pointer;
+}
+
+.mapbox{
+  height: min(72vh, 760px);
+  min-height: 520px;
+  width: 100%;
+  border-radius: 16px;
+  border: 1px solid rgba(255,255,255,.18);
+  box-shadow: 0 16px 40px rgba(0,0,0,.28), inset 0 1px 0 rgba(255,255,255,.12);
+  overflow: hidden;
+}
+
+.map-legend{
+  margin-top: 10px;
+  display: flex; gap: 8px; flex-wrap: wrap;
+  font-size: 14px; color: #ebedee;
+}
+.badge{ padding:4px 10px; border-radius:999px; background:rgba(255,255,255,.08); }
+.base{ background:#0ea5e9cc; } 
+.porto{ background:#2b8a3ecc; }
+.cd{ background:#f59e0bcc; }
+.modal-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:12px;
+}
+
+.btn.ghost{
+  background:transparent;
+  border:1px solid rgba(255,255,255,.2);
+  color:#ebedee;
+  padding:6px 12px;
+  border-radius:8px;
+  cursor:pointer;
+  font-size:14px;
+}
+
+.btn.ghost{ background:rgba(4,188,36,.18); color:rgba(4,188,36,.35); #fff;}
+.btn.ghost:hover{ background:rgba(4,188,36,.28); color:rgba(4,188,36,.85); }
+.btn.ghost:active{ background:var(--green); color:#00260a; transform:translateY(1px); }
+
+/* Ajuste suave para a área de ações, caso necessário */
+.modal .actions {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+  margin-top: 16px;
+}
+.grid-mini {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); /* era 200px provavelmente */
+  gap: 20px;
+}
+
+.grid-mini .mini {
+  padding: 20px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(8px);
+}
+.social-icons a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: 50%;
+  color: white;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.social-icons a:hover {
+  background-color: #04bc24; /* Verde da homepage */
+  border-color: #04bc24;
+  color: #fff; /* garante contraste */
+}
+
+/* O container do texto + botão */
+.carde-conformidade {
+  display: flex;
+  flex-direction: column;   /* empilha: título, texto, botão */
+  min-height: 220px;        /* ajuste conforme seu layout */
+  padding: 24px;            /* opcional */
+}
+
+/* O botão (ou link com classe .btn) */
+.carde-conformidade .btn-fale {
+  margin-top: auto;         /* empurra o botão para o final (embaixo) */
+  align-self: flex-end;     /* alinha à direita */
+}
+/* O container do texto + botão */
+.carde-conformidade {
+  display: flex;
+  flex-direction: column;   /* empilha: título, texto, botão */
+  min-height: 220px;        /* ajuste conforme seu layout */
+  padding: 24px;            /* opcional */
+}
+
+/* O botão (ou link com classe .btn) */
+.carde-conformidade .btn-fale {
+  margin-top: auto;         /* empurra o botão para o final (embaixo) */
+  align-self: flex-end;     /* alinha à direita */
+}
+.carde-conformidade {
+  display: flex;
+  flex-direction: column;  /* empilha o conteúdo */
+}
+
+.carde-conformidade .btn-fale {
+  margin: 20px auto 0 auto; /* empurra o botão pro meio */
+  display: inline-block;
+}
+.actions {
+  grid-column: 1 / -1;
+  margin-top: 16px;
+  display: flex;
+  justify-content: flex-end; /* alinhado à direita */
+}
+
+@media (max-width: 720px) {
+  .actions {
+    justify-content: center; /* centralizado no mobile */
+    
+  }
+}
+header {
+  display: flex;
+  justify-content: space-between; /* logo de um lado, menu do outro */
+  align-items: center;
+  padding: 10px 10px;
+}
+
+header .logo {
+  margin-left: auto; /* força a logo para a direita */
+}
+  
